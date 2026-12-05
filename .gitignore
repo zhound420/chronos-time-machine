@@ -1,0 +1,8 @@
+# dependencies
+node_modules/
+
+# test artifacts
+tools/shots/
+
+# os noise
+.DS_Store

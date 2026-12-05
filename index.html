@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CHRONOS — The Time Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0d13'/%3E%3Cpath d='M16 4 L26 16 L16 28 L6 16 Z' fill='none' stroke='%23d9b45b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2359c7f0'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- ══════════ TOP BAR ══════════ -->
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-text">
+        <h1>CHRONOS</h1>
+        <span>The Time Machine</span>
+      </div>
+    </div>
+
+    <nav id="modes" aria-label="Modes">
+      <button class="mode-btn active" data-mode="explore">Explore</button>
+      <button class="mode-btn" data-mode="events">Events</button>
+      <button class="mode-btn" data-mode="compare">Compare</button>
+      <button class="mode-btn" data-mode="butterfly">Butterfly Effect</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="btn-index" class="ghost-btn" title="Browse civilizations">Index</button>
+      <button id="btn-about" class="ghost-btn" title="About the data">About</button>
+    </div>
+  </header>
+
+  <!-- ══════════ YEAR READOUT ══════════ -->
+  <div id="year-readout">
+    <div id="year-value">3000 <small>BCE</small></div>
+    <div id="year-context">The bronze dawns over the ancient world</div>
+  </div>
+
+  <!-- ══════════ COMPARE OVERLAY ══════════ -->
+  <div id="compare-overlay" class="hidden">
+    <div class="compare-half compare-left">
+      <div class="compare-chip">
+        <span class="compare-label">Moment A</span>
+        <input type="range" class="compare-year" id="compare-a" min="-3000" max="2026" step="1" value="-200" />
+        <span class="compare-value" id="compare-a-value">200 BCE</span>
+      </div>
+    </div>
+    <div class="compare-half compare-right">
+      <div class="compare-chip">
+        <span class="compare-label">Moment B</span>
+        <input type="range" class="compare-year" id="compare-b" min="-3000" max="2026" step="1" value="200" />
+        <span class="compare-value" id="compare-b-value">200 CE</span>
+      </div>
+    </div>
+    <div class="compare-divider"></div>
+    <button id="compare-swap" class="ghost-btn compare-swap" title="Swap moments">⇄ Swap</button>
+  </div>
+
+  <!-- ══════════ LEFT DRAWER: CIVILIZATION INDEX ══════════ -->
+  <aside id="index-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>Civilization Index</h2>
+      <button class="close-btn" data-close="index-drawer">✕</button>
+    </div>
+    <input type="search" id="index-search" placeholder="Search 40+ civilizations…" />
+    <div id="index-list"></div>
+  </aside>
+
+  <!-- ══════════ RIGHT DRAWER: INFO PANELS ══════════ -->
+  <aside id="info-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2 id="info-title">—</h2>
+      <button class="close-btn" data-close="info-drawer">✕</button>
+    </div>
+    <div id="info-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- ══════════ EVENTS LIST (Events mode) ══════════ -->
+  <aside id="events-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>Historical Events</h2>
+      <button class="close-btn" data-close="events-drawer">✕</button>
+    </div>
+    <div id="event-filters"></div>
+    <div id="events-list"></div>
+  </aside>
+
+  <!-- ══════════ BUTTERFLY PANEL ══════════ -->
+  <aside id="butterfly-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>Butterfly Effect Explorer</h2>
+      <button class="close-btn" data-close="butterfly-drawer">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">Select a historical turning point, alter its outcome, and watch a clearly-labeled
+      <em>hypothetical</em> world unfold. Nothing here is presented as fact.</p>
+      <div id="scenario-list"></div>
+      <div id="scenario-detail" class="hidden"></div>
+      <button id="scenario-clear" class="ghost-btn full hidden">✕ Remove hypothetical overlay</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ TIMELINE ══════════ -->
+  <footer id="timeline">
+    <div class="timeline-controls">
+      <button id="btn-play" class="play-btn" title="Play through time">▶</button>
+      <button id="btn-speed" class="speed-btn" title="Playback speed">1×</button>
+      <div class="jump-group" id="jump-group">
+        <button class="jump-btn" data-year="-2500">−2500</button>
+        <button class="jump-btn" data-year="-1000">−1000</button>
+        <button class="jump-btn" data-year="-500">−500</button>
+        <button class="jump-btn" data-year="1">Year 1</button>
+        <button class="jump-btn" data-year="500">500</button>
+        <button class="jump-btn" data-year="1000">1000</button>
+        <button class="jump-btn" data-year="1500">1500</button>
+        <button class="jump-btn" data-year="1900">1900</button>
+      </div>
+    </div>
+    <div id="timeline-track-wrap">
+      <div id="timeline-bands"></div>
+      <div id="timeline-track">
+        <div id="timeline-ticks"></div>
+        <div id="timeline-progress"></div>
+        <div id="timeline-events"></div>
+        <div id="playhead">
+          <div class="playhead-line"></div>
+          <div class="playhead-grip"></div>
+        </div>
+      </div>
+      <div id="timeline-labels"></div>
+    </div>
+  </footer>
+
+  <!-- ══════════ TOOLTIP ══════════ -->
+  <div id="tooltip" class="hidden"></div>
+
+  <!-- ══════════ HINT ══════════ -->
+  <div id="hint">Drag to rotate · Scroll to zoom · Drag the timeline to travel through 5,000 years</div>
+
+  <!-- ══════════ ABOUT MODAL ══════════ -->
+  <div id="about-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="drawer-head">
+        <h2>About CHRONOS</h2>
+        <button class="close-btn" data-close="about-modal">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p>CHRONOS is an interactive atlas of human civilization, 3000 BCE to the present.
+        Every civilization, event, city, and route is drawn from a structured dataset built on
+        standard historical chronology.</p>
+        <h3>Confidence tiers</h3>
+        <ul class="confidence">
+          <li><span class="dot gold"></span><strong>Verified history</strong> — dates and events anchored in scholarly consensus.</li>
+          <li><span class="dot amber"></span><strong>Approximate boundaries</strong> — territorial extents are scholarly estimates;
+              frontiers of pre-modern states were never fixed lines. Dot-cloud rendering signals approximation by design.</li>
+          <li><span class="dot blue"></span><strong>Hypothetical</strong> — anything in Butterfly Effect mode is clearly-labeled speculation, never fact.</li>
+        </ul>
+        <h3>Controls</h3>
+        <ul class="confidence">
+          <li>Drag the globe to rotate, scroll or pinch to zoom.</li>
+          <li>Drag the timeline playhead — or press play — to travel through time.</li>
+          <li>Click a glowing territory to inspect a civilization; click cities and events for details.</li>
+          <li>← / → nudge the year by one; Shift+← / → by ten.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="boot">
+    <div class="boot-mark">◈</div>
+    <div class="boot-title">CHRONOS</div>
+    <div class="boot-sub">calibrating the chronometer…</div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

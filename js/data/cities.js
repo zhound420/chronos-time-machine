@@ -1,0 +1,71 @@
+// Major historical cities. Population figures are scholarly estimates (various sources);
+// `founded` is the traditional/earliest attested foundation date.
+// pop: estimated peak population (number, for glyph scaling), popNote: human-readable estimate.
+export const CITIES = [
+  // ── Mesopotamia & Iran ──
+  { name: "Uruk", lat: 31.32, lng: 45.64, founded: -4000, peakYear: -2700, peakPop: 90000, decline: -1500, note: "Sumerian crucible of urbanization; earliest known cities and writing economy." },
+  { name: "Ur", lat: 30.96, lng: 46.10, founded: -3800, peakYear: -2000, peakPop: 65000, decline: -500, note: "Port city and moon-god cult center of the Old Babylonian era." },
+  { name: "Babylon", lat: 32.54, lng: 44.42, founded: -2300, peakYear: -575, peakPop: 200000, decline: 0, note: "Capital of Hammurabi and Nebuchadnezzar II; Hanging Gardens (one of the Seven Wonders)." },
+  { name: "Nineveh", lat: 36.36, lng: 43.15, founded: -2000, peakYear: -680, peakPop: 150000, decline: -612, note: "Assyrian capital under Sennacherib; sacked permanently in 612 BCE." },
+  { name: "Persepolis", lat: 53.14, lng: 29.93, founded: -515, peakYear: -480, peakPop: 60000, decline: -330, note: "Ceremonial capital of the Achaemenid kings; burned by Alexander in 330 BCE." },
+  { name: "Susa", lat: 32.19, lng: 48.25, founded: -4200, peakYear: -500, peakPop: 80000, decline: 0, note: "Elamite and Achaemenid administrative capital; code-of-law stele context." },
+  { name: "Ctesiphon", lat: 33.09, lng: 44.58, founded: -130, peakYear: 500, peakPop: 250000, decline: 640, note: "Parthian and Sasanian winter capital; Tag Kasra palace still stands." },
+  { name: "Baghdad", lat: 33.31, lng: 44.36, founded: 762, peakYear: 900, peakPop: 700000, decline: 1258, note: "Round city of the Abbasids; House of Wisdom; sacked by the Mongols in 1258." },
+  { name: "Merv", lat: 37.66, lng: 62.19, founded: -600, peakYear: 1150, peakPop: 200000, decline: 1221, note: "Oasis metropolis of Khorasan on the Silk Road; destroyed by the Mongols." },
+  { name: "Samarkand", lat: 39.65, lng: 66.92, founded: -600, peakYear: 1400, peakPop: 150000, decline: 0, note: "Sogdian crossroads city; Timur's glorious capital." },
+  { name: "Bukhara", lat: 39.77, lng: 64.42, founded: -500, peakYear: 950, peakPop: 100000, decline: 0, note: "Learned city of the Samanids; home of the young Avicenna." },
+  // ── Egypt & Nubia ──
+  { name: "Memphis", lat: 29.85, lng: 31.25, founded: -3100, peakYear: -2300, peakPop: 100000, decline: 300, note: "First capital of unified Egypt; gateway to the pyramids." },
+  { name: "Thebes (Egypt)", lat: 25.70, lng: 32.64, founded: -2000, peakYear: -1350, peakPop: 100000, decline: -1000, note: "Religious capital of the New Kingdom; Karnak and the Valley of the Kings." },
+  { name: "Alexandria", lat: 31.20, lng: 29.92, founded: -331, peakYear: 100, peakPop: 500000, decline: 700, note: "Founded by Alexander; home of the great Library and the Lighthouse (Pharos)." },
+  // ── Levant & Anatolia ──
+  { name: "Jerusalem", lat: 31.77, lng: 35.21, founded: -3000, peakYear: 900, peakPop: 50000, decline: 0, note: "Continuous highland settlement; capital of David and Solomon per tradition." },
+  { name: "Tyre", lat: 34.73, lng: 35.20, founded: -2750, peakYear: -500, peakPop: 60000, decline: 0, note: "Phoenician island city; Tyrian purple and western colonies from Carthage to Cadiz." },
+  { name: "Damascus", lat: 33.51, lng: 36.29, founded: -2400, peakYear: 1100, peakPop: 100000, decline: 0, note: "Often cited as the oldest continuously inhabited city; Umayyad capital." },
+  { name: "Petra", lat: 30.33, lng: 35.44, founded: -312, peakYear: 100, peakPop: 30000, decline: 363, note: "Nabataean caravan capital carved in rose sandstone." },
+  { name: "Palmyra", lat: 34.55, lng: 38.27, founded: -1700, peakYear: 250, peakPop: 100000, decline: 273, note: "Oasis entrepot between Rome and Persia; Queen Zenobia's revolt." },
+  { name: "Ephesus", lat: 37.94, lng: 27.34, founded: -1000, peakYear: 100, peakPop: 250000, decline: 700, note: "Ionian Greek city, Roman provincial capital, Temple of Artemis (Wonder)." },
+  { name: "Hattusa", lat: 40.02, lng: 34.62, founded: -1650, peakYear: -1280, peakPop: 50000, decline: -1180, note: "Hittite imperial capital; great power rival of Egypt at Kadesh." },
+  { name: "Gordion", lat: 39.65, lng: 32.00, founded: -1200, peakYear: -700, peakPop: 20000, decline: -300, note: "Midas's Phrygian capital; Alexander 'cut the knot' in 333 BCE." },
+  { name: "Constantinople", lat: 41.01, lng: 28.98, founded: 330, peakYear: 550, peakPop: 500000, decline: 1453, note: "New Rome of Constantine; capital of Byzantium for 1,100 years." },
+  // ── Europe ──
+  { name: "Rome", lat: 41.89, lng: 12.49, founded: -753, peakYear: 150, peakPop: 1000000, decline: 500, note: "First city of a world empire; a million souls by the second century CE." },
+  { name: "Carthage", lat: 36.85, lng: 10.32, founded: -814, peakYear: -250, peakPop: 400000, decline: -146, note: "Phoenician naval power; systematically destroyed by Rome in 146 BCE." },
+  { name: "Athens", lat: 37.98, lng: 23.73, founded: -3000, peakYear: -430, peakPop: 250000, decline: 0, note: "Cradle of democracy under Pericles; Parthenon rising." },
+  { name: "Sparta", lat: 37.08, lng: 22.43, founded: -700, peakYear: -480, peakPop: 30000, decline: -192, note: "Laconian warrior society; hegemon of the Peloponnesian League." },
+  { name: "Syracuse", lat: 37.07, lng: 15.28, founded: -734, peakYear: -400, peakPop: 200000, decline: 0, note: "Homer 'cyclops-tearing' Corinth of the west; Archimedes' siege engines." },
+  { name: "Massalia", lat: 43.30, lng: 5.37, founded: -600, peakYear: -100, peakPop: 40000, decline: 500, note: "Phocaean Greek colony; western Mediterranean trading hub (Marseille)." },
+  { name: "Ravenna", lat: 44.42, lng: 12.20, founded: -300, peakYear: 500, peakPop: 60000, decline: 750, note: "Last capital of the Western Empire, then of Ostrogoths and Exarchate." },
+  { name: "Aachen", lat: 50.77, lng: 6.08, founded: 700, peakYear: 800, peakPop: 20000, decline: 900, note: "Charlemagne's palatine capital; coronation site of Frankish-emperors." },
+  { name: "Kyiv", lat: 50.45, lng: 30.52, founded: 482, peakYear: 1100, peakPop: 50000, decline: 1240, note: "Mother of Rus' city; Vladimir the Great's baptism in 988." },
+  { name: "Cordoba", lat: 37.88, lng: -4.78, founded: -152, peakYear: 970, peakPop: 150000, decline: 1030, note: "Capital of al-Andalus; street-lit, library-filled jewel of medieval Europe." },
+  // ── South & Southeast Asia ──
+  { name: "Taxila", lat: 33.74, lng: 72.84, founded: -500, peakYear: 100, peakPop: 100000, decline: 500, note: "Gandharan university city on the routes to Silk and Spice India." },
+  { name: "Pataliputra", lat: 25.61, lng: 85.14, founded: -490, peakYear: -273, peakPop: 400000, decline: 500, note: "Mauryan capital; Ashoka's empire governed from here." },
+  { name: "Varanasi", lat: 25.32, lng: 82.99, founded: -1100, peakYear: 900, peakPop: 100000, decline: 0, note: "One of the world's oldest continuously inhabited cities; sacred crossroads." },
+  { name: "Delhi", lat: 28.61, lng: 77.21, founded: 736, peakYear: 1350, peakPop: 300000, decline: 1450, note: "Later medieval capital of successive sultanates and empires." },
+  { name: "Angkor", lat: 13.44, lng: 103.86, founded: 802, peakYear: 1150, peakPop: 750000, decline: 1431, note: "Khmer capital; the largest pre-industrial city on earth, cradle of Angkor Wat." },
+  { name: "Pagan", lat: 21.17, lng: 94.86, founded: 1044, peakYear: 1150, peakPop: 100000, decline: 1287, note: "Burmese capital; thousands of brick temples on the Irrawaddy." },
+  { name: "Palembang (Srivijaya)", lat: -2.91, lng: 104.75, founded: 650, peakYear: 800, peakPop: 100000, decline: 1100, note: "Malay maritime empire choking the strait between India and China." },
+  // ── East Asia ──
+  { name: "Chang'an", lat: 34.26, lng: 108.94, founded: -202, peakYear: 750, peakPop: 1000000, decline: 900, note: "Western capital of Han and Tang; eastern terminus of the Silk Road." },
+  { name: "Luoyang", lat: 34.62, lng: 112.45, founded: -770, peakYear: 190, peakPop: 400000, decline: 900, note: "Eastern capital of Han; 'drainpipe of the heavens' in Chinese cosmology." },
+  { name: "Kaifeng", lat: 34.79, lng: 114.35, founded: -361, peakYear: 1100, peakPop: 1000000, decline: 1233, note: "Northern Song capital; of 1100 a million souls, then the flood and the Jurchens." },
+  { name: "Beijing", lat: 39.90, lng: 116.40, founded: -1045, peakYear: 1750, peakPop: 700000, decline: 0, note: "Yan capital, then Yuan-Ming-Qing imperial city." },
+  { name: "Nara", lat: 34.68, lng: 135.80, founded: 710, peakYear: 780, peakPop: 200000, decline: 794, note: "First permanent Japanese capital; Tōdai-ji's Great Buddha." },
+  { name: "Kyoto", lat: 35.01, lng: 135.77, founded: 794, peakYear: 1180, peakPop: 400000, decline: 1868, note: "Heian-kyō; imperial capital for over a millennium." },
+  // ── Africa ──
+  { name: "Aksum", lat: 14.13, lng: 38.72, founded: -100, peakYear: 350, peakPop: 80000, decline: 700, note: "Red Sea trading empire; first African power to mint its own coinage, obelisk city." },
+  { name: "Timbuktu", lat: 16.77, lng: -3.01, founded: 1100, peakYear: 1500, peakPop: 80000, decline: 1591, note: "-Saharan university city; manuscripts flowed like gold before Moroccans came." },
+  { name: "Djenné", lat: 13.91, lng: -4.55, founded: 800, peakYear: 1300, peakPop: 30000, decline: 1600, note: "Great Mosque of Djenné — largest mud-brick building on earth." },
+  { name: "Gao", lat: 16.27, lng: -0.05, founded: 800, peakYear: 1400, peakPop: 50000, decline: 1500, note: "Niger bend entrepot of Songhai caravans; Askia's capital." },
+  { name: "Great Zimbabwe", lat: -20.27, lng: 30.93, founded: 1100, peakYear: 1350, peakPop: 35000, decline: 1450, note: "Stone-walled Shona capital; trading gold to Kilwa and the Indian Ocean." },
+  // ── Americas ──
+  { name: "La Venta", lat: 18.14, lng: -94.13, founded: -1400, peakYear: -900, peakPop: 20000, decline: -400, note: "Olmec ceremonial center; colossal heads of basalt in the Gulf mists." },
+  { name: "Teotihuacan", lat: 19.69, lng: -98.84, founded: -100, peakYear: 300, peakPop: 200000, decline: 650, note: "City of the Gods; Pyramids of Sun and Moon feeding a metropolis of 200,000." },
+  { name: "Tikal", lat: 17.22, lng: -89.62, founded: -400, peakYear: 700, peakPop: 100000, decline: 950, note: "Maya superpower of the Petén; temple-piercing sky-scraper temples." },
+  { name: "Chichén Itzá", lat: 20.68, lng: -88.57, founded: 550, peakYear: 1000, peakPop: 50000, decline: 1200, note: "Maya-Toltec capital; El Castillo's serpent-shadow at equinox." },
+  { name: "Tenochtitlan", lat: 19.43, lng: -99.13, founded: 1325, peakYear: 1519, peakPop: 200000, decline: 1521, note: "Aztec island capital on Lake Texcoco; larger than any European city of 1500." },
+  { name: "Cusco", lat: -13.53, lng: -71.97, founded: 1200, peakYear: 1532, peakPop: 60000, decline: 1572, note: "Inca capital navel of the world; Qhapaq Ñan roads radiated from here." },
+  { name: "Tiwanaku", lat: -16.55, lng: -68.67, founded: -1000, peakYear: 750, peakPop: 35000, decline: 1000, note: "Altiplano capital before the Inca; megalithic gate of the Sun." },
+];

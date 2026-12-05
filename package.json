@@ -1,0 +1,13 @@
+{
+  "name": "chronos-time-machine",
+  "version": "1.0.0",
+  "description": "CHRONOS: The Time Machine — an interactive 3D atlas of human civilization, 3000 BCE to the present.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tools/smoke.mjs && node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}
